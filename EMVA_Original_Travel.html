@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMVA - Original Travel | Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --black: #0A0A0A;
+  --black-soft: #111111;
+  --charcoal: #1A1A1A;
+  --dark-brown: #2C1810;
+  --wine: #4A1528;
+  --cream: #F5EDD6;
+  --cream-light: #FAF5E8;
+  --text-muted: #9A8A6A;
+  --white: #FFFFFF;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--black);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* UTILITY */
+.gold { color: var(--gold); }
+.serif { font-family: 'Cormorant Garamond', serif; }
+.text-center { text-align: center; }
+
+/* LANGUAGE SWITCHER */
+#lang-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--dark-brown);
+  border-bottom: 1px solid var(--gold-dark);
+  padding: 6px 2rem;
+  display: flex; justify-content: flex-end; align-items: center; gap: 1rem;
+}
+.lang-btn {
+  background: none; border: 1px solid var(--gold-dark);
+  color: var(--text-muted); padding: 3px 14px;
+  font-family: 'Montserrat', sans-serif; font-size: 11px;
+  letter-spacing: 2px; cursor: pointer; transition: all 0.3s;
+  text-transform: uppercase;
+}
+.lang-btn.active, .lang-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+/* NAVBAR */
+#navbar {
+  position: fixed; top: 37px; left: 0; right: 0; z-index: 998;
+  padding: 1.2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s; background: transparent;
+}
+#navbar.scrolled {
+  background: rgba(10,10,10,0.97);
+  border-bottom: 1px solid var(--gold-dark);
+  padding: 0.8rem 3rem;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; letter-spacing: 4px;
+  color: var(--gold); text-decoration: none;
+  display: flex; flex-direction: column; line-height: 1;
+}
+.logo span { font-size: 0.55rem; letter-spacing: 6px; color: var(--cream); font-family: 'Montserrat', sans-serif; margin-top: 3px; }
+nav { display: flex; gap: 2.5rem; align-items: center; }
+nav a {
+  color: var(--cream); text-decoration: none;
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  transition: color 0.3s; padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.btn-cta {
+  background: var(--gold); color: var(--black);
+  padding: 10px 24px; border: none; cursor: pointer;
+  font-family: 'Montserrat', sans-serif; font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+  transition: all 0.3s; text-decoration: none;
+  display: inline-block;
+}
+.btn-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--gold);
+  border: 1px solid var(--gold); padding: 10px 24px;
+  cursor: pointer; font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  transition: all 0.3s; text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { background: var(--gold); color: var(--black); }
+
+/* HERO */
+#hero {
+  height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0A0A0A 0%, #1a0a00 40%, #2C1810 100%);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1588176682-38ab2a9a5a59?w=1600&q=80') center/cover no-repeat;
+  opacity: 0.25;
+}
+.hero-decor {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(74,21,40,0.15) 0%, transparent 60%);
+}
+.hero-content {
+  position: relative; text-align: center; padding: 0 2rem;
+  animation: fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-tagline {
+  font-size: 11px; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+.hero-tagline::before, .hero-tagline::after {
+  content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.6;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 7rem); font-weight: 300;
+  line-height: 1; color: var(--cream); margin-bottom: 0.5rem;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-subtitle {
+  font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 3rem;
+}
+.hero-actions { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-muted); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+.hero-scroll::after {
+  content: ''; width: 1px; height: 40px; background: var(--gold); opacity: 0.5;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(5px); }
+}
+
+/* SECTION GENERIC */
+section { padding: 6rem 2rem; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-label {
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem; display: block;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300;
+  color: var(--cream); line-height: 1.2; margin-bottom: 1rem;
+}
+.section-divider {
+  width: 60px; height: 1px; background: var(--gold);
+  margin: 1.5rem auto; opacity: 0.7;
+}
+.section-desc {
+  font-size: 14px; color: var(--text-muted); max-width: 600px;
+  margin: 0 auto; line-height: 1.9; letter-spacing: 0.5px;
+}
+
+/* CURRENCY TOGGLE */
+.currency-bar {
+  background: var(--charcoal); border: 1px solid var(--gold-dark);
+  display: flex; align-items: center; gap: 0; overflow: hidden;
+  margin: 0 auto 3rem; width: fit-content;
+}
+.currency-btn {
+  background: none; border: none; color: var(--text-muted);
+  padding: 8px 22px; cursor: pointer; font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 2px; transition: all 0.3s; text-transform: uppercase;
+}
+.currency-btn.active { background: var(--gold); color: var(--black); }
+
+/* SERVICES SECTION */
+#services { background: var(--black-soft); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2px; max-width: 1200px; margin: 0 auto;
+}
+.service-card {
+  background: var(--charcoal); padding: 3rem 2.5rem;
+  border: 1px solid rgba(201,168,76,0.1);
+  transition: all 0.4s; cursor: pointer; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 2px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+.service-icon {
+  font-size: 2.5rem; margin-bottom: 1.5rem; display: block; color: var(--gold);
+}
+.service-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+  color: var(--cream); margin-bottom: 0.8rem; font-weight: 400;
+}
+.service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.9; }
+.service-list { margin-top: 1.2rem; list-style: none; }
+.service-list li {
+  font-size: 12px; color: var(--text-muted); padding: 4px 0;
+  padding-left: 1rem; position: relative; letter-spacing: 0.5px;
+}
+.service-list li::before {
+  content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 10px;
+}
+
+/* DESTINATIONS */
+#destinations { background: var(--black); }
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; max-width: 1300px; margin: 0 auto;
+}
+.dest-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(201,168,76,0.1); transition: all 0.4s;
+  aspect-ratio: 3/4;
+}
+.dest-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+.dest-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s ease; filter: saturate(0.8);
+}
+.dest-card:hover img { transform: scale(1.07); filter: saturate(1); }
+.dest-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.2) 60%, transparent 100%);
+  transition: opacity 0.4s;
+}
+.dest-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 2rem 1.5rem; transform: translateY(60px); transition: transform 0.4s;
+}
+.dest-card:hover .dest-info { transform: translateY(0); }
+.dest-region {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.dest-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+  color: var(--white); font-weight: 300; margin-bottom: 0.5rem;
+}
+.dest-price {
+  font-size: 12px; color: var(--text-muted); margin-bottom: 1rem;
+}
+.dest-price strong { color: var(--gold); font-size: 1.1rem; }
+
+/* TOURS SECTION */
+#tours { background: var(--black-soft); }
+.tours-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2rem; max-width: 1200px; margin: 0 auto;
+}
+.tour-card {
+  background: var(--charcoal); border: 1px solid rgba(201,168,76,0.1);
+  overflow: hidden; transition: all 0.4s;
+}
+.tour-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-5px); }
+.tour-img {
+  position: relative; overflow: hidden; height: 220px;
+}
+.tour-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.tour-card:hover .tour-img img { transform: scale(1.05); }
+.tour-badge {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--gold); color: var(--black);
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 12px; font-weight: 600;
+}
+.tour-body { padding: 1.8rem; }
+.tour-meta {
+  display: flex; gap: 1.5rem; margin-bottom: 1rem;
+  font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
+}
+.tour-meta span { display: flex; align-items: center; gap: 5px; }
+.tour-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+  color: var(--cream); margin-bottom: 0.7rem; font-weight: 400;
+}
+.tour-desc { font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+.tour-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(201,168,76,0.1); padding-top: 1.2rem;
+}
+.tour-price { font-size: 13px; color: var(--text-muted); }
+.tour-price strong { display: block; font-size: 1.3rem; color: var(--gold); font-weight: 500; }
+
+/* QUOTE MODAL */
+#quote-modal {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+}
+#quote-modal.open { display: flex; }
+.modal-box {
+  background: var(--charcoal); border: 1px solid var(--gold-dark);
+  padding: 3rem; max-width: 600px; width: 90%; position: relative;
+  animation: modalIn 0.4s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-close {
+  position: absolute; top: 1rem; right: 1.5rem;
+  background: none; border: none; color: var(--gold);
+  font-size: 1.5rem; cursor: pointer; transition: transform 0.3s;
+}
+.modal-close:hover { transform: rotate(90deg); }
+.modal-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+  color: var(--cream); margin-bottom: 0.5rem;
+}
+.modal-subtitle { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+.form-group label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--black); border: 1px solid rgba(201,168,76,0.2);
+  color: var(--cream); padding: 10px 14px; font-family: 'Montserrat', sans-serif;
+  font-size: 13px; outline: none; transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group select option { background: var(--charcoal); }
+#calendar-picker { margin-top: 0.5rem; }
+.calendar-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem;
+}
+.calendar-nav button {
+  background: none; border: 1px solid var(--gold-dark); color: var(--gold);
+  padding: 4px 12px; cursor: pointer; transition: all 0.3s;
+}
+.calendar-nav button:hover { background: var(--gold); color: var(--black); }
+.calendar-month-label {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream);
+}
+.calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
+}
+.cal-header {
+  font-size: 10px; letter-spacing: 1px; text-align: center;
+  color: var(--text-muted); padding: 6px 0; text-transform: uppercase;
+}
+.cal-day {
+  text-align: center; padding: 7px 4px; font-size: 12px; cursor: pointer;
+  border: 1px solid transparent; transition: all 0.2s; color: var(--cream);
+  border-radius: 2px;
+}
+.cal-day:hover { border-color: var(--gold); color: var(--gold); }
+.cal-day.selected { background: var(--gold); color: var(--black); font-weight: 600; }
+.cal-day.today { color: var(--gold-light); }
+.cal-day.empty { cursor: default; }
+.cal-day.disabled { color: #333; cursor: not-allowed; }
+
+/* GALLERY */
+#gallery { background: var(--black); padding: 4rem 0; }
+.gallery-strip {
+  display: flex; gap: 4px; overflow-x: auto; padding: 0 2rem;
+  scrollbar-width: thin; scrollbar-color: var(--gold-dark) var(--black);
+}
+.gallery-item {
+  flex: 0 0 300px; height: 400px; overflow: hidden; position: relative; cursor: pointer;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; filter: saturate(0.7); }
+.gallery-item:hover img { transform: scale(1.08); filter: saturate(1); }
+
+/* WHY US */
+#why-us {
+  background: var(--dark-brown);
+  background-image: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.05) 0%, transparent 60%);
+}
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 3rem; max-width: 1100px; margin: 0 auto;
+}
+.why-item { text-align: center; padding: 2rem 1rem; }
+.why-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 4rem;
+  color: var(--gold); opacity: 0.4; line-height: 1; display: block; margin-bottom: 0.5rem;
+}
+.why-label {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--cream); margin-bottom: 0.5rem;
+}
+.why-desc { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--black-soft); }
+.testimonials-slider {
+  max-width: 800px; margin: 0 auto; position: relative;
+}
+.testimonial {
+  display: none; text-align: center; padding: 2rem;
+  animation: fadeUp 0.5s ease;
+}
+.testimonial.active { display: block; }
+.testimonial-quote {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.5rem;
+  font-style: italic; color: var(--cream); line-height: 1.6;
+  margin-bottom: 2rem; position: relative;
+}
+.testimonial-quote::before {
+  content: '"'; font-size: 5rem; color: var(--gold); opacity: 0.3;
+  position: absolute; top: -1.5rem; left: -1rem; line-height: 1;
+}
+.testimonial-author { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.testimonial-origin { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2rem; }
+.dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted);
+  cursor: pointer; transition: all 0.3s;
+}
+.dot.active { background: var(--gold); width: 20px; border-radius: 3px; }
+
+/* CHATBOT */
+#chatbot {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 1500;
+}
+.chat-toggle {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--gold-light);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  transition: all 0.3s;
+}
+.chat-toggle:hover { transform: scale(1.1); }
+.chat-window {
+  display: none; position: absolute; bottom: 70px; right: 0;
+  width: 360px; background: var(--charcoal); border: 1px solid var(--gold-dark);
+  overflow: hidden; animation: slideUp 0.3s ease;
+}
+.chat-window.open { display: flex; flex-direction: column; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chat-header {
+  background: var(--dark-brown); padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--gold-dark);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chat-header-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold);
+}
+.chat-header-status { font-size: 11px; color: var(--text-muted); }
+.chat-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; }
+.chat-messages {
+  flex: 1; overflow-y: auto; padding: 1rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+  max-height: 300px; min-height: 200px;
+}
+.msg {
+  padding: 10px 14px; font-size: 13px; line-height: 1.6; max-width: 85%;
+  border-radius: 2px;
+}
+.msg.bot { background: var(--black); border-left: 2px solid var(--gold); color: var(--cream); align-self: flex-start; }
+.msg.user { background: var(--gold-dark); color: var(--cream); align-self: flex-end; text-align: right; }
+.chat-input-row {
+  display: flex; border-top: 1px solid rgba(201,168,76,0.2); padding: 0.8rem;
+  gap: 0.5rem;
+}
+.chat-input-row input {
+  flex: 1; background: var(--black); border: 1px solid rgba(201,168,76,0.2);
+  color: var(--cream); padding: 8px 12px; font-size: 13px; font-family: 'Montserrat', sans-serif;
+  outline: none;
+}
+.chat-input-row input:focus { border-color: var(--gold); }
+.chat-send {
+  background: var(--gold); border: none; color: var(--black);
+  padding: 8px 14px; cursor: pointer; font-size: 1rem; transition: all 0.3s;
+}
+.chat-send:hover { background: var(--gold-light); }
+.chat-suggestions {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 0 0.8rem 0.8rem;
+}
+.chat-sugg {
+  background: none; border: 1px solid var(--gold-dark); color: var(--text-muted);
+  padding: 4px 10px; font-size: 11px; cursor: pointer; font-family: 'Montserrat', sans-serif;
+  transition: all 0.3s; white-space: nowrap;
+}
+.chat-sugg:hover { border-color: var(--gold); color: var(--gold); }
+
+/* FOOTER */
+footer {
+  background: var(--dark-brown); border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 4rem 3rem 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; max-width: 1200px; margin: 0 auto 3rem;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+  color: var(--gold); letter-spacing: 4px;
+}
+.footer-tagline { font-size: 12px; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.8; max-width: 280px; }
+.footer-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(201,168,76,0.1); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+  font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
+}
+.social-links { display: flex; gap: 1rem; }
+.social-links a {
+  color: var(--text-muted); text-decoration: none; font-size: 12px;
+  letter-spacing: 2px; transition: color 0.3s; text-transform: uppercase;
+}
+.social-links a:hover { color: var(--gold); }
+
+/* HIDDEN LANGUAGE CONTENT */
+[data-lang] { display: none; }
+[data-lang].lang-active { display: block; }
+[data-lang-inline] { display: none; }
+[data-lang-inline].lang-active { display: inline; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  #navbar { padding: 1rem 1.5rem; }
+  nav { display: none; }
+  .destinations-grid { grid-template-columns: 1fr 1fr; }
+  .dest-card:first-child { grid-column: span 2; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .destinations-grid { grid-template-columns: 1fr; }
+  .dest-card:first-child { grid-column: auto; }
+  .chat-window { width: 300px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div id="lang-bar">
+  <span style="font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-right:0.5rem">
+    <span data-lang-inline="es" class="lang-active">Idioma</span>
+    <span data-lang-inline="en">Language</span>
+    <span data-lang-inline="fr">Langue</span>
+  </span>
+  <button class="lang-btn active" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+</div>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <a href="#hero" class="logo">EMVA<span>Original Travel</span></a>
+  <nav>
+    <a href="#services" data-lang="es" class="lang-active">Servicios</a>
+    <a href="#services" data-lang="en">Services</a>
+    <a href="#services" data-lang="fr">Services</a>
+    <a href="#destinations" data-lang="es" class="lang-active">Destinos</a>
+    <a href="#destinations" data-lang="en">Destinations</a>
+    <a href="#destinations" data-lang="fr">Destinations</a>
+    <a href="#tours" data-lang="es" class="lang-active">Tours</a>
+    <a href="#tours" data-lang="en">Tours</a>
+    <a href="#tours" data-lang="fr">Circuits</a>
+    <a href="#gallery" data-lang="es" class="lang-active">Galería</a>
+    <a href="#gallery" data-lang="en">Gallery</a>
+    <a href="#gallery" data-lang="fr">Galerie</a>
+    <button class="btn-cta" onclick="openQuote()" data-lang="es" style="display:none" id="cta-es">Cotizar</button>
+    <button class="btn-cta" onclick="openQuote()" data-lang="en" style="display:none" id="cta-en">Get Quote</button>
+    <button class="btn-cta" onclick="openQuote()" data-lang="fr" style="display:none" id="cta-fr">Devis</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-decor"></div>
+  <div class="hero-content">
+    <div class="hero-tagline">
+      <span data-lang="es" class="lang-active">Colombia · Experiencias Únicas</span>
+      <span data-lang="en">Colombia · Unique Experiences</span>
+      <span data-lang="fr">Colombie · Expériences Uniques</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-lang="es" class="lang-active">Descubre<br><em>lo Extraordinario</em></span>
+      <span data-lang="en">Discover<br><em>the Extraordinary</em></span>
+      <span data-lang="fr">Découvrez<br><em>l'Extraordinaire</em></span>
+    </h1>
+    <p class="hero-subtitle">
+      <span data-lang="es" class="lang-active">Operadora de viajes de lujo en Colombia</span>
+      <span data-lang="en">Luxury travel operator in Colombia</span>
+      <span data-lang="fr">Opérateur de voyages de luxe en Colombie</span>
+    </p>
+    <div class="hero-actions">
+      <button class="btn-cta" onclick="openQuote()">
+        <span data-lang-inline="es" class="lang-active">Cotizar mi Viaje</span>
+        <span data-lang-inline="en">Plan My Journey</span>
+        <span data-lang-inline="fr">Planifier mon Voyage</span>
+      </button>
+      <a href="#destinations" class="btn-outline">
+        <span data-lang-inline="es" class="lang-active">Explorar Destinos</span>
+        <span data-lang-inline="en">Explore Destinations</span>
+        <span data-lang-inline="fr">Explorer les Destinations</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span data-lang-inline="es" class="lang-active">Descubrir</span>
+    <span data-lang-inline="en">Discover</span>
+    <span data-lang-inline="fr">Découvrir</span>
+  </div>
+</section>
+
+<!-- WHY US STRIP -->
+<section id="why-us">
+  <div class="why-grid">
+    <div class="why-item">
+      <span class="why-num">15+</span>
+      <div class="why-label">
+        <span data-lang-inline="es" class="lang-active">Años de Experiencia</span>
+        <span data-lang-inline="en">Years of Experience</span>
+        <span data-lang-inline="fr">Ans d'Expérience</span>
+      </div>
+      <p class="why-desc">
+        <span data-lang="es" class="lang-active">Conocimiento profundo de cada rincón de Colombia</span>
+        <span data-lang="en">Deep knowledge of every corner of Colombia</span>
+        <span data-lang="fr">Connaissance approfondie de chaque coin de Colombie</span>
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">500+</span>
+      <div class="why-label">
+        <span data-lang-inline="es" class="lang-active">Viajeros Satisfechos</span>
+        <span data-lang-inline="en">Happy Travelers</span>
+        <span data-lang-inline="fr">Voyageurs Satisfaits</span>
+      </div>
+      <p class="why-desc">
+        <span data-lang="es" class="lang-active">Experiencias diseñadas con pasión y detalle</span>
+        <span data-lang="en">Experiences crafted with passion and detail</span>
+        <span data-lang="fr">Expériences conçues avec passion et détail</span>
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">30+</span>
+      <div class="why-label">
+        <span data-lang-inline="es" class="lang-active">Destinos Exclusivos</span>
+        <span data-lang-inline="en">Exclusive Destinations</span>
+        <span data-lang-inline="fr">Destinations Exclusives</span>
+      </div>
+      <p class="why-desc">
+        <span data-lang="es" class="lang-active">Desde el Pacífico hasta la Amazonía colombiana</span>
+        <span data-lang="en">From the Pacific to the Colombian Amazon</span>
+        <span data-lang="fr">Du Pacifique jusqu'à l'Amazonie colombienne</span>
+      </p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">3</span>
+      <div class="why-label">
+        <span data-lang-inline="es" class="lang-active">Idiomas de Atención</span>
+        <span data-lang-inline="en">Support Languages</span>
+        <span data-lang-inline="fr">Langues de Service</span>
+      </div>
+      <p class="why-desc">
+        <span data-lang="es" class="lang-active">Español, inglés y francés para su comodidad</span>
+        <span data-lang="en">Spanish, English and French for your comfort</span>
+        <span data-lang="fr">Espagnol, anglais et français pour votre confort</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <span class="section-label">
+      <span data-lang-inline="es" class="lang-active">Lo que ofrecemos</span>
+      <span data-lang-inline="en">What we offer</span>
+      <span data-lang-inline="fr">Ce que nous offrons</span>
+    </span>
+    <h2 class="section-title">
+      <span data-lang="es" class="lang-active">Nuestros Servicios</span>
+      <span data-lang="en">Our Services</span>
+      <span data-lang="fr">Nos Services</span>
+    </h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">✈</span>
+      <div class="service-title">
+        <span data-lang="es" class="lang-active">Transporte Premium</span>
+        <span data-lang="en">Premium Transport</span>
+        <span data-lang="fr">Transport Premium</span>
+      </div>
+      <p class="service-desc">
+        <span data-lang="es" class="lang-active">Flota de vehículos de lujo para traslados privados en todo el país.</span>
+        <span data-lang="en">Luxury vehicle fleet for private transfers throughout the country.</span>
+        <span data-lang="fr">Flotte de véhicules de luxe pour des transferts privés dans tout le pays.</span>
+      </p>
+      <ul class="service-list">
+        <li data-lang="es" class="lang-active">Traslados aeropuerto</li>
+        <li data-lang="en">Airport transfers</li>
+        <li data-lang="fr">Transferts aéroport</li>
+        <li data-lang="es" class="lang-active">Vehículos privados 4x4</li>
+        <li data-lang="en">Private 4x4 vehicles</li>
+        <li data-lang="fr">Véhicules privés 4x4</li>
+        <li data-lang="es" class="lang-active">Guías bilingües</li>
+        <li data-lang="en">Bilingual guides</li>
+        <li data-lang="fr">Guides bilingues</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏨</span>
+      <div class="service-title">
+        <span data-lang="es" class="lang-active">Hospedaje Exclusivo</span>
+        <span data-lang="en">Exclusive Lodging</span>
+        <span data-lang="fr">Hébergement Exclusif</span>
+      </div>
+      <p class="service-desc">
+        <span data-lang="es" class="lang-active">Selección curada de haciendas, boutique hotels y lodges únicos.</span>
+        <span data-lang="en">Curated selection of haciendas, boutique hotels and unique lodges.</span>
+        <span data-lang="fr">Sélection soignée de haciendas, hôtels-boutique et lodges uniques.</span>
+      </p>
+      <ul class="service-list">
+        <li data-lang="es" class="lang-active">Haciendas históricas</li>
+        <li data-lang="en">Historic haciendas</li>
+        <li data-lang="fr">Haciendas historiques</li>
+        <li data-lang="es" class="lang-active">Hoteles boutique 5★</li>
+        <li data-lang="en">5★ boutique hotels</li>
+        <li data-lang="fr">Hôtels boutique 5★</li>
+        <li data-lang="es" class="lang-active">Eco-lodges de lujo</li>
+        <li data-lang="en">Luxury eco-lodges</li>
+        <li data-lang="fr">Eco-lodges de luxe</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🗺</span>
+      <div class="service-title">
+        <span data-lang="es" class="lang-active">Paquetes Personalizados</span>
+        <span data-lang="en">Custom Packages</span>
+        <span data-lang="fr">Forfaits Personnalisés</span>
+      </div>
+      <p class="service-desc">
+        <span data-lang="es" class="lang-active">Itinerarios a la medida combinando los mejores destinos colombianos.</span>
+        <span data-lang="en">Tailor-made itineraries combining Colombia's finest destinations.</span>
+        <span data-lang="fr">Itinéraires sur mesure combinant les meilleures destinations colombiennes.</span>
+      </p>
+      <ul class="service-list">
+        <li data-lang="es" class="lang-active">Tours todo incluido</li>
+        <li data-lang="en">All-inclusive tours</li>
+        <li data-lang="fr">Circuits tout inclus</li>
+        <li data-lang="es" class="lang-active">Experiencias gastronómicas</li>
+        <li data-lang="en">Gastronomic experiences</li>
+        <li data-lang="fr">Expériences gastronomiques</li>
+        <li data-lang="es" class="lang-active">Turismo de aventura</li>
+        <li data-lang="en">Adventure tourism</li>
+        <li data-lang="fr">Tourisme d'aventure</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header">
+    <span class="section-label">
+      <span data-lang-inline="es" class="lang-active">Colombia Te Espera</span>
+      <span data-lang-inline="en">Colombia Awaits You</span>
+      <span data-lang-inline="fr">La Colombie Vous Attend</span>
+    </span>
+    <h2 class="section-title">
+      <span data-lang="es" class="lang-active">Destinos Imperdibles</span>
+      <span data-lang="en">Must-See Destinations</span>
+      <span data-lang="fr">Destinations Incontournables</span>
+    </h2>
+    <div class="section-divider"></div>
+  </div>
+  
+  <!-- Currency Toggle -->
+  <div style="text-align:center">
+    <div class="currency-bar">
+      <button class="currency-btn active" id="btn-cop" onclick="setCurrency('COP')">COP $</button>
+      <button class="currency-btn" id="btn-usd" onclick="setCurrency('USD')">USD $</button>
+    </div>
+  </div>
+  
+  <div class="destinations-grid">
+    <div class="dest-card" onclick="openQuoteFor('Cartagena de Indias')">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Cartagena">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Costa Caribe</span>
+          <span data-lang-inline="en">Caribbean Coast</span>
+          <span data-lang-inline="fr">Côte Caraïbe</span>
+        </div>
+        <div class="dest-name">Cartagena de Indias</div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="1800000" data-usd="450">$1,800,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openQuoteFor('Eje Cafetero')">
+      <img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=600&q=80" alt="Eje Cafetero">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Eje Cafetero</span>
+          <span data-lang-inline="en">Coffee Region</span>
+          <span data-lang-inline="fr">Région Caféière</span>
+        </div>
+        <div class="dest-name">
+          <span data-lang-inline="es" class="lang-active">Salento & Cocora</span>
+          <span data-lang-inline="en">Salento & Cocora</span>
+          <span data-lang-inline="fr">Salento & Cocora</span>
+        </div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="900000" data-usd="225">$900,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openQuoteFor('Medellín')">
+      <img src="https://images.unsplash.com/photo-1597975461696-bae11b4b58f6?w=600&q=80" alt="Medellín">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Antioquia</span>
+          <span data-lang-inline="en">Antioquia</span>
+          <span data-lang-inline="fr">Antioquia</span>
+        </div>
+        <div class="dest-name">Medellín</div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="750000" data-usd="190">$750,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openQuoteFor('Bogotá')">
+      <img src="https://images.unsplash.com/photo-1605217613423-0aea4fb32906?w=600&q=80" alt="Bogotá">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Capital</span>
+          <span data-lang-inline="en">Capital</span>
+          <span data-lang-inline="fr">Capitale</span>
+        </div>
+        <div class="dest-name">Bogotá</div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="650000" data-usd="165">$650,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openQuoteFor('Santa Marta & Tayrona')">
+      <img src="https://images.unsplash.com/photo-1550159930-40066082a4fc?w=600&q=80" alt="Tayrona">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Caribe</span>
+          <span data-lang-inline="en">Caribbean</span>
+          <span data-lang-inline="fr">Caraïbe</span>
+        </div>
+        <div class="dest-name">Santa Marta & Tayrona</div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="1200000" data-usd="300">$1,200,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openQuoteFor('San Andrés & Providencia')">
+      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80" alt="San Andrés">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Islas del Caribe</span>
+          <span data-lang-inline="en">Caribbean Islands</span>
+          <span data-lang-inline="fr">Îles des Caraïbes</span>
+        </div>
+        <div class="dest-name">San Andrés & Providencia</div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="2400000" data-usd="600">$2,400,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openQuoteFor('Amazonas')">
+      <img src="https://images.unsplash.com/photo-1465829235810-1f912537f253?w=600&q=80" alt="Amazonas">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">
+          <span data-lang-inline="es" class="lang-active">Sur de Colombia</span>
+          <span data-lang-inline="en">Southern Colombia</span>
+          <span data-lang-inline="fr">Sud de la Colombie</span>
+        </div>
+        <div class="dest-name">Amazonas</div>
+        <div class="dest-price">
+          <span data-lang-inline="es" class="lang-active">Desde</span>
+          <span data-lang-inline="en">From</span>
+          <span data-lang-inline="fr">À partir de</span>
+          <strong><span class="price-display" data-cop="3200000" data-usd="800">$3,200,000</span></strong>
+        </div>
+        <button class="btn-cta" style="font-size:10px;padding:8px 18px">
+          <span data-lang-inline="es" class="lang-active">Cotizar</span>
+          <span data-lang-inline="en">Get Quote</span>
+          <span data-lang-inline="fr">Devis</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div style="text-align:center;margin-top:3rem">
+    <a href="#" class="btn-outline" onclick="openQuote()">
+      <span data-lang-inline="es" class="lang-active">Ver todos los destinos</span>
+      <span data-lang-inline="en">See all destinations</span>
+      <span data-lang-inline="fr">Voir toutes les destinations</span>
+    </a>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section id="tours">
+  <div class="section-header">
+    <span class="section-label">
+      <span data-lang-inline="es" class="lang-active">Paquetes Destacados</span>
+      <span data-lang-inline="en">Featured Packages</span>
+      <span data-lang-inline="fr">Forfaits En Vedette</span>
+    </span>
+    <h2 class="section-title">
+      <span data-lang="es" class="lang-active">Tours Exclusivos</span>
+      <span data-lang="en">Exclusive Tours</span>
+      <span data-lang="fr">Circuits Exclusifs</span>
+    </h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="tours-grid">
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1588176682-38ab2a9a5a59?w=700&q=80" alt="Café de Colombia">
+        <div class="tour-badge">
+          <span data-lang-inline="es" class="lang-active">Más Popular</span>
+          <span data-lang-inline="en">Most Popular</span>
+          <span data-lang-inline="fr">Le Plus Populaire</span>
+        </div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-meta">
+          <span>⏱
+            <span data-lang-inline="es" class="lang-active">5 días</span>
+            <span data-lang-inline="en">5 days</span>
+            <span data-lang-inline="fr">5 jours</span>
+          </span>
+          <span>👥 2-10 pax</span>
+          <span>★★★★★</span>
+        </div>
+        <div class="tour-name">
+          <span data-lang-inline="es" class="lang-active">Ruta del Café</span>
+          <span data-lang-inline="en">Coffee Route</span>
+          <span data-lang-inline="fr">Route du Café</span>
+        </div>
+        <p class="tour-desc">
+          <span data-lang="es" class="lang-active">Sumérgete en la cultura cafetera de la región paisa. Recorrido por haciendas históricas, Valle del Cocora y el colorido pueblo de Salento.</span>
+          <span data-lang="en">Immerse yourself in the coffee culture of the paisa region. Tour through historic haciendas, Valle del Cocora and the colorful town of Salento.</span>
+          <span data-lang="fr">Plongez dans la culture caféière de la région paisa. Circuit à travers des haciendas historiques, Valle del Cocora et le coloré village de Salento.</span>
+        </p>
+        <div class="tour-footer">
+          <div class="tour-price">
+            <span data-lang-inline="es" class="lang-active">Desde / persona</span>
+            <span data-lang-inline="en">From / person</span>
+            <span data-lang-inline="fr">À partir de / pers.</span>
+            <strong><span class="price-display" data-cop="1400000" data-usd="350">$1,400,000</span></strong>
+          </div>
+          <button class="btn-cta" style="font-size:10px" onclick="openQuoteFor('Ruta del Café')">
+            <span data-lang-inline="es" class="lang-active">Cotizar</span>
+            <span data-lang-inline="en">Book</span>
+            <span data-lang-inline="fr">Réserver</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Cartagena Colonial">
+        <div class="tour-badge">
+          <span data-lang-inline="es" class="lang-active">Exclusivo</span>
+          <span data-lang-inline="en">Exclusive</span>
+          <span data-lang-inline="fr">Exclusif</span>
+        </div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-meta">
+          <span>⏱
+            <span data-lang-inline="es" class="lang-active">4 días</span>
+            <span data-lang-inline="en">4 days</span>
+            <span data-lang-inline="fr">4 jours</span>
+          </span>
+          <span>👥 2-8 pax</span>
+          <span>★★★★★</span>
+        </div>
+        <div class="tour-name">
+          <span data-lang-inline="es" class="lang-active">Cartagena Colonial</span>
+          <span data-lang-inline="en">Colonial Cartagena</span>
+          <span data-lang-inline="fr">Carthagène Coloniale</span>
+        </div>
+        <p class="tour-desc">
+          <span data-lang="es" class="lang-active">Descubre la ciudad amurallada, las Islas del Rosario y la gastronomía del Caribe colombiano en un paquete de lujo.</span>
+          <span data-lang="en">Discover the walled city, the Rosario Islands and the cuisine of the Colombian Caribbean in a luxury package.</span>
+          <span data-lang="fr">Découvrez la ville fortifiée, les îles du Rosaire et la cuisine des Caraïbes colombiennes dans un forfait luxe.</span>
+        </p>
+        <div class="tour-footer">
+          <div class="tour-price">
+            <span data-lang-inline="es" class="lang-active">Desde / persona</span>
+            <span data-lang-inline="en">From / person</span>
+            <span data-lang-inline="fr">À partir de / pers.</span>
+            <strong><span class="price-display" data-cop="2200000" data-usd="550">$2,200,000</span></strong>
+          </div>
+          <button class="btn-cta" style="font-size:10px" onclick="openQuoteFor('Cartagena Colonial')">
+            <span data-lang-inline="es" class="lang-active">Cotizar</span>
+            <span data-lang-inline="en">Book</span>
+            <span data-lang-inline="fr">Réserver</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1465829235810-1f912537f253?w=700&q=80" alt="Amazonas">
+        <div class="tour-badge">
+          <span data-lang-inline="es" class="lang-active">Aventura</span>
+          <span data-lang-inline="en">Adventure</span>
+          <span data-lang-inline="fr">Aventure</span>
+        </div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-meta">
+          <span>⏱
+            <span data-lang-inline="es" class="lang-active">7 días</span>
+            <span data-lang-inline="en">7 days</span>
+            <span data-lang-inline="fr">7 jours</span>
+          </span>
+          <span>👥 2-6 pax</span>
+          <span>★★★★★</span>
+        </div>
+        <div class="tour-name">
+          <span data-lang-inline="es" class="lang-active">Expedición Amazonas</span>
+          <span data-lang-inline="en">Amazon Expedition</span>
+          <span data-lang-inline="fr">Expédition Amazone</span>
+        </div>
+        <p class="tour-desc">
+          <span data-lang="es" class="lang-active">Una experiencia única en la selva amazónica colombiana. Avistamiento de fauna, comunidades indígenas y ríos de aguas cristalinas.</span>
+          <span data-lang="en">A unique experience in the Colombian Amazon. Wildlife spotting, indigenous communities and crystal-clear rivers.</span>
+          <span data-lang="fr">Une expérience unique dans l'Amazonie colombienne. Observation de la faune, communautés autochtones et rivières aux eaux cristallines.</span>
+        </p>
+        <div class="tour-footer">
+          <div class="tour-price">
+            <span data-lang-inline="es" class="lang-active">Desde / persona</span>
+            <span data-lang-inline="en">From / person</span>
+            <span data-lang-inline="fr">À partir de / pers.</span>
+            <strong><span class="price-display" data-cop="4800000" data-usd="1200">$4,800,000</span></strong>
+          </div>
+          <button class="btn-cta" style="font-size:10px" onclick="openQuoteFor('Expedición Amazonas')">
+            <span data-lang-inline="es" class="lang-active">Cotizar</span>
+            <span data-lang-inline="en">Book</span>
+            <span data-lang-inline="fr">Réserver</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:4rem 0">
+  <div class="section-header" style="padding:0 2rem">
+    <span class="section-label">
+      <span data-lang-inline="es" class="lang-active">Vive Colombia</span>
+      <span data-lang-inline="en">Live Colombia</span>
+      <span data-lang-inline="fr">Vivez la Colombie</span>
+    </span>
+    <h2 class="section-title">
+      <span data-lang="es" class="lang-active">Galería de Experiencias</span>
+      <span data-lang="en">Experience Gallery</span>
+      <span data-lang="fr">Galerie d'Expériences</span>
+    </h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1588176682-38ab2a9a5a59?w=400&q=80" alt="Colombia 1"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Colombia 2"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1465829235810-1f912537f253?w=400&q=80" alt="Colombia 3"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1597975461696-bae11b4b58f6?w=400&q=80" alt="Colombia 4"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1550159930-40066082a4fc?w=400&q=80" alt="Colombia 5"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605217613423-0aea4fb32906?w=400&q=80" alt="Colombia 6"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=400&q=80" alt="Colombia 7"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header">
+    <span class="section-label">
+      <span data-lang-inline="es" class="lang-active">Lo que dicen nuestros viajeros</span>
+      <span data-lang-inline="en">What our travelers say</span>
+      <span data-lang-inline="fr">Ce que disent nos voyageurs</span>
+    </span>
+    <h2 class="section-title">
+      <span data-lang="es" class="lang-active">Experiencias Reales</span>
+      <span data-lang="en">Real Experiences</span>
+      <span data-lang="fr">Expériences Réelles</span>
+    </h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="testimonials-slider">
+    <div class="testimonial active">
+      <p class="testimonial-quote">
+        <span data-lang="es" class="lang-active">EMVA transformó nuestra luna de miel en un sueño. Cada detalle fue perfecto, desde el hotel boutique en Cartagena hasta las excursiones privadas. Colombia nos robó el corazón.</span>
+        <span data-lang="en">EMVA transformed our honeymoon into a dream. Every detail was perfect, from the boutique hotel in Cartagena to the private excursions. Colombia stole our hearts.</span>
+        <span data-lang="fr">EMVA a transformé notre lune de miel en un rêve. Chaque détail était parfait, de l'hôtel boutique à Carthagène aux excursions privées. La Colombie nous a volé le cœur.</span>
+      </p>
+      <div class="testimonial-author">María & Carlos</div>
+      <div class="testimonial-origin">Bogotá, Colombia</div>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-quote">
+        <span data-lang="es" class="lang-active">Como viajero francés, temía la barrera del idioma. El equipo de EMVA me atendió en perfecto francés y diseñaron un tour personalizado por el eje cafetero que superó todas mis expectativas.</span>
+        <span data-lang="en">As a French traveler, I feared the language barrier. The EMVA team served me in perfect French and designed a personalized tour of the coffee region that exceeded all my expectations.</span>
+        <span data-lang="fr">En tant que voyageur français, je craignais la barrière linguistique. L'équipe EMVA m'a accueilli en français parfait et a conçu un circuit personnalisé dans la région caféière qui a dépassé toutes mes attentes.</span>
+      </p>
+      <div class="testimonial-author">Jean-Pierre Moreau</div>
+      <div class="testimonial-origin">Lyon, France</div>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-quote">
+        <span data-lang="es" class="lang-active">The Amazon expedition was the most incredible experience of my life. EMVA's guides were knowledgeable, the lodging was surprisingly luxurious, and the entire trip was flawlessly organized.</span>
+        <span data-lang="en">The Amazon expedition was the most incredible experience of my life. EMVA's guides were knowledgeable, the lodging was surprisingly luxurious, and the entire trip was flawlessly organized.</span>
+        <span data-lang="fr">L'expédition en Amazonie a été l'expérience la plus incroyable de ma vie. Les guides d'EMVA étaient compétents, l'hébergement était étonnamment luxueux et tout le voyage était parfaitement organisé.</span>
+      </p>
+      <div class="testimonial-author">Sarah & James Thompson</div>
+      <div class="testimonial-origin">New York, USA</div>
+    </div>
+    <div class="slider-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE MODAL -->
+<div id="quote-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeQuote()">✕</button>
+    <div class="modal-title">
+      <span data-lang="es" class="lang-active">Cotiza tu Viaje</span>
+      <span data-lang="en">Plan Your Journey</span>
+      <span data-lang="fr">Planifiez Votre Voyage</span>
+    </div>
+    <p class="modal-subtitle">
+      <span data-lang-inline="es" class="lang-active">Completa el formulario y te contactaremos en menos de 24 horas</span>
+      <span data-lang-inline="en">Fill in the form and we'll contact you within 24 hours</span>
+      <span data-lang-inline="fr">Remplissez le formulaire et nous vous contacterons dans les 24 heures</span>
+    </p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>
+          <span data-lang-inline="es" class="lang-active">Nombre</span>
+          <span data-lang-inline="en">Name</span>
+          <span data-lang-inline="fr">Nom</span>
+        </label>
+        <input type="text" id="q-name" placeholder="Tu nombre completo">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="q-email" placeholder="correo@ejemplo.com">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>
+        <span data-lang-inline="es" class="lang-active">Destino de Interés</span>
+        <span data-lang-inline="en">Destination of Interest</span>
+        <span data-lang-inline="fr">Destination d'Intérêt</span>
+      </label>
+      <select id="q-dest">
+        <option value="">-- Seleccionar / Select / Sélectionner --</option>
+        <option value="Cartagena">Cartagena de Indias</option>
+        <option value="Cafe">Eje Cafetero - Salento</option>
+        <option value="Medellin">Medellín</option>
+        <option value="Bogota">Bogotá</option>
+        <option value="Tayrona">Santa Marta & Tayrona</option>
+        <option value="SanAndres">San Andrés & Providencia</option>
+        <option value="Amazonas">Amazonas</option>
+        <option value="Custom">
+          <span data-lang-inline="es" class="lang-active">Personalizado</span>
+          <span data-lang-inline="en">Custom</span>
+          <span data-lang-inline="fr">Personnalisé</span>
+        </option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>
+        <span data-lang-inline="es" class="lang-active">Fecha de Viaje</span>
+        <span data-lang-inline="en">Travel Date</span>
+        <span data-lang-inline="fr">Date de Voyage</span>
+      </label>
+      <div id="calendar-picker">
+        <div class="calendar-nav">
+          <button onclick="prevMonth()">◀</button>
+          <span class="calendar-month-label" id="cal-label"></span>
+          <button onclick="nextMonth()">▶</button>
+        </div>
+        <div class="calendar-grid" id="cal-grid"></div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>
+          <span data-lang-inline="es" class="lang-active">N° de Personas</span>
+          <span data-lang-inline="en">N° of Persons</span>
+          <span data-lang-inline="fr">Nombre de Personnes</span>
+        </label>
+        <select id="q-pax">
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option value="6+">6+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>
+          <span data-lang-inline="es" class="lang-active">Moneda</span>
+          <span data-lang-inline="en">Currency</span>
+          <span data-lang-inline="fr">Devise</span>
+        </label>
+        <select id="q-curr">
+          <option value="COP">COP - Pesos Colombianos</option>
+          <option value="USD">USD - Dólares</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-cta" style="width:100%;padding:14px;font-size:12px;letter-spacing:3px" onclick="submitQuote()">
+      <span data-lang-inline="es" class="lang-active">Enviar Solicitud</span>
+      <span data-lang-inline="en">Send Request</span>
+      <span data-lang-inline="fr">Envoyer la Demande</span>
+    </button>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbot">
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-name">EMVA Assistant</div>
+        <div class="chat-header-status">● 
+          <span data-lang-inline="es" class="lang-active">En línea</span>
+          <span data-lang-inline="en">Online</span>
+          <span data-lang-inline="fr">En ligne</span>
+        </div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-suggestions" id="chat-suggestions"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()">💬</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">EMVA</div>
+      <p class="footer-tagline">
+        <span data-lang="es" class="lang-active">Operadora de viajes de lujo en Colombia. Diseñamos experiencias únicas que conectan a los viajeros con la esencia más auténtica del país.</span>
+        <span data-lang="en">Luxury travel operator in Colombia. We design unique experiences that connect travelers with the most authentic essence of the country.</span>
+        <span data-lang="fr">Opérateur de voyages de luxe en Colombie. Nous créons des expériences uniques qui connectent les voyageurs à l'essence la plus authentique du pays.</span>
+      </p>
+    </div>
+    <div>
+      <div class="footer-title">
+        <span data-lang-inline="es" class="lang-active">Destinos</span>
+        <span data-lang-inline="en">Destinations</span>
+        <span data-lang-inline="fr">Destinations</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#destinations">Cartagena</a></li>
+        <li><a href="#destinations">Medellín</a></li>
+        <li><a href="#destinations">Bogotá</a></li>
+        <li><a href="#destinations">Eje Cafetero</a></li>
+        <li><a href="#destinations">Amazonas</a></li>
+        <li><a href="#destinations">San Andrés</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">
+        <span data-lang-inline="es" class="lang-active">Servicios</span>
+        <span data-lang-inline="en">Services</span>
+        <span data-lang-inline="fr">Services</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#services">
+          <span data-lang-inline="es" class="lang-active">Transporte</span>
+          <span data-lang-inline="en">Transport</span>
+          <span data-lang-inline="fr">Transport</span>
+        </a></li>
+        <li><a href="#services">
+          <span data-lang-inline="es" class="lang-active">Hospedaje</span>
+          <span data-lang-inline="en">Lodging</span>
+          <span data-lang-inline="fr">Hébergement</span>
+        </a></li>
+        <li><a href="#services">
+          <span data-lang-inline="es" class="lang-active">Paquetes</span>
+          <span data-lang-inline="en">Packages</span>
+          <span data-lang-inline="fr">Forfaits</span>
+        </a></li>
+        <li><a href="#tours">Tours</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:+573001234567">+57 300 123 4567</a></li>
+        <li><a href="mailto:info@emvatravel.com">info@emvatravel.com</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 EMVA – Original Travel. 
+      <span data-lang-inline="es" class="lang-active">Todos los derechos reservados.</span>
+      <span data-lang-inline="en">All rights reserved.</span>
+      <span data-lang-inline="fr">Tous droits réservés.</span>
+    </span>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- LANGUAGE SYSTEM ----
+let currentLang = 'es';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('lang-active', el.dataset.lang === lang);
+  });
+  document.querySelectorAll('[data-lang-inline]').forEach(el => {
+    el.classList.toggle('lang-active', el.dataset.langInline === lang);
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
+  });
+  // Show correct CTA in nav
+  ['es','en','fr'].forEach(l => {
+    const btn = document.getElementById('cta-'+l);
+    if(btn) btn.style.display = (l===lang) ? 'inline-block' : 'none';
+  });
+  // Update chatbot placeholder
+  const placeholders = {es:'Escribe tu pregunta...', en:'Type your question...', fr:'Écrivez votre question...'};
+  document.getElementById('chat-input').placeholder = placeholders[lang];
+  updateChatSuggestions();
+}
+
+// Init nav CTA
+document.getElementById('cta-es').style.display = 'inline-block';
+
+// ---- CURRENCY SYSTEM ----
+let currentCurrency = 'COP';
+function setCurrency(curr) {
+  currentCurrency = curr;
+  document.getElementById('btn-cop').classList.toggle('active', curr==='COP');
+  document.getElementById('btn-usd').classList.toggle('active', curr==='USD');
+  document.querySelectorAll('.price-display').forEach(el => {
+    const cop = parseInt(el.dataset.cop);
+    const usd = parseInt(el.dataset.usd);
+    if(curr === 'COP') {
+      el.textContent = '$ ' + cop.toLocaleString('es-CO');
+    } else {
+      el.textContent = 'USD ' + usd.toLocaleString('en-US');
+    }
+  });
+}
+
+// ---- NAVBAR SCROLL ----
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ---- CALENDAR ----
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDate = null;
+const monthNames = {
+  es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+  fr: ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre']
+};
+const dayNames = {
+  es: ['Do','Lu','Ma','Mi','Ju','Vi','Sa'],
+  en: ['Su','Mo','Tu','We','Th','Fr','Sa'],
+  fr: ['Di','Lu','Ma','Me','Je','Ve','Sa']
+};
+function renderCalendar() {
+  const lang = currentLang;
+  document.getElementById('cal-label').textContent = monthNames[lang][calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  dayNames[lang].forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-header'; h.textContent = d;
+    grid.appendChild(h);
+  });
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const today = new Date();
+  for(let i=0; i<firstDay; i++) {
+    const e = document.createElement('div'); e.className = 'cal-day empty';
+    grid.appendChild(e);
+  }
+  for(let d=1; d<=daysInMonth; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day';
+    cell.textContent = d;
+    const cellDate = new Date(calYear, calMonth, d);
+    if(cellDate < today) { cell.classList.add('disabled'); }
+    else {
+      if(cellDate.toDateString() === today.toDateString()) cell.classList.add('today');
+      if(selectedDate && cellDate.toDateString() === selectedDate.toDateString()) cell.classList.add('selected');
+      cell.onclick = () => {
+        selectedDate = cellDate;
+        renderCalendar();
+      };
+    }
+    grid.appendChild(cell);
+  }
+}
+function prevMonth() {
+  calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCalendar();
+}
+function nextMonth() {
+  calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCalendar();
+}
+
+// ---- QUOTE MODAL ----
+function openQuote() {
+  document.getElementById('quote-modal').classList.add('open');
+  renderCalendar();
+}
+function openQuoteFor(dest) {
+  openQuote();
+  setTimeout(() => {
+    const sel = document.getElementById('q-dest');
+    for(let o of sel.options) {
+      if(dest.toLowerCase().includes(o.value.toLowerCase()) || o.value.toLowerCase().includes(dest.split(' ')[0].toLowerCase())) {
+        sel.value = o.value; break;
+      }
+    }
+  }, 100);
+}
+function closeQuote() {
+  document.getElementById('quote-modal').classList.remove('open');
+}
+document.getElementById('quote-modal').addEventListener('click', function(e) {
+  if(e.target === this) closeQuote();
+});
+function submitQuote() {
+  const name = document.getElementById('q-name').value;
+  const email = document.getElementById('q-email').value;
+  if(!name || !email) {
+    alert(currentLang==='es'?'Por favor completa nombre y email':currentLang==='en'?'Please fill in name and email':'Veuillez remplir nom et email');
+    return;
+  }
+  const msgs = {
+    es: '¡Gracias '+name+'! Hemos recibido tu solicitud. Te contactaremos en menos de 24 horas.',
+    en: 'Thank you '+name+'! We have received your request. We will contact you within 24 hours.',
+    fr: 'Merci '+name+'! Nous avons reçu votre demande. Nous vous contacterons dans les 24 heures.'
+  };
+  closeQuote();
+  setTimeout(() => alert(msgs[currentLang]), 200);
+}
+
+// ---- TESTIMONIALS ----
+let currentSlide = 0;
+const slides = document.querySelectorAll('.testimonial');
+const dots = document.querySelectorAll('.dot');
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(() => goToSlide((currentSlide+1) % slides.length), 5000);
+
+// ---- CHATBOT ----
+let chatOpen = false;
+const botKnowledge = {
+  greet: {
+    es: '¡Hola! Soy el asistente de EMVA Original Travel 🌿 Estoy aquí para ayudarte con información sobre nuestros destinos, tours, precios y servicios en Colombia. ¿En qué te puedo ayudar?',
+    en: 'Hello! I am the EMVA Original Travel assistant 🌿 I am here to help you with information about our destinations, tours, prices and services in Colombia. How can I help you?',
+    fr: 'Bonjour! Je suis l\'assistant EMVA Original Travel 🌿 Je suis ici pour vous aider avec des informations sur nos destinations, circuits, tarifs et services en Colombie. Comment puis-je vous aider?'
+  },
+  destinations: {
+    es: 'Ofrecemos tours a los destinos más exclusivos de Colombia:\n\n• Cartagena de Indias — Ciudad amurallada, Islas del Rosario\n• Eje Cafetero — Salento, Valle del Cocora\n• Medellín — La ciudad de la eterna primavera\n• Bogotá — Capital cultural\n• Tayrona — Naturaleza y Caribe\n• San Andrés & Providencia — Mar de Siete Colores\n• Amazonas — Selva y biodiversidad\n\n¿Te interesa algún destino en particular?',
+    en: 'We offer tours to the most exclusive destinations in Colombia:\n\n• Cartagena de Indias — Walled city, Rosario Islands\n• Coffee Region — Salento, Cocora Valley\n• Medellín — City of eternal spring\n• Bogotá — Cultural capital\n• Tayrona — Nature and Caribbean\n• San Andrés & Providencia — Sea of Seven Colors\n• Amazon — Jungle and biodiversity\n\nAre you interested in a particular destination?',
+    fr: 'Nous proposons des circuits vers les destinations les plus exclusives de Colombie:\n\n• Carthagène des Indes — Ville fortifiée, Îles du Rosaire\n• Région caféière — Salento, Vallée du Cocora\n• Medellín — Ville du printemps éternel\n• Bogotá — Capitale culturelle\n• Tayrona — Nature et Caraïbe\n• San Andrés & Providencia — Mer aux Sept Couleurs\n• Amazonie — Jungle et biodiversité\n\nÊtes-vous intéressé par une destination particulière?'
+  },
+  prices: {
+    es: 'Nuestros precios varían según el destino y tipo de paquete. Como referencia:\n\n• Bogotá: desde $650,000 COP / $165 USD\n• Eje Cafetero: desde $900,000 COP / $225 USD\n• Cartagena: desde $1,800,000 COP / $450 USD\n• San Andrés: desde $2,400,000 COP / $600 USD\n• Amazonas: desde $3,200,000 COP / $800 USD\n\nTodos los precios son por persona. Para una cotización exacta, haz clic en "Cotizar".',
+    en: 'Our prices vary by destination and package type. As a reference:\n\n• Bogotá: from $650,000 COP / $165 USD\n• Coffee Region: from $900,000 COP / $225 USD\n• Cartagena: from $1,800,000 COP / $450 USD\n• San Andrés: from $2,400,000 COP / $600 USD\n• Amazon: from $3,200,000 COP / $800 USD\n\nAll prices are per person. For an exact quote, click "Get Quote".',
+    fr: 'Nos prix varient selon la destination et le type de forfait. À titre indicatif:\n\n• Bogotá: à partir de 650 000 COP / 165 USD\n• Région caféière: à partir de 900 000 COP / 225 USD\n• Carthagène: à partir de 1 800 000 COP / 450 USD\n• San Andrés: à partir de 2 400 000 COP / 600 USD\n• Amazonie: à partir de 3 200 000 COP / 800 USD\n\nTous les prix sont par personne. Pour un devis précis, cliquez sur "Devis".'
+  },
+  services: {
+    es: 'En EMVA ofrecemos tres tipos de servicios:\n\n🚗 Transporte Premium: vehículos de lujo, traslados privados, guías bilingües\n🏨 Hospedaje Exclusivo: haciendas históricas, hoteles boutique 5★, eco-lodges\n🗺 Paquetes Personalizados: itinerarios a la medida con todo incluido\n\n¿Te gustaría saber más sobre alguno?',
+    en: 'At EMVA we offer three types of services:\n\n🚗 Premium Transport: luxury vehicles, private transfers, bilingual guides\n🏨 Exclusive Lodging: historic haciendas, 5★ boutique hotels, eco-lodges\n🗺 Custom Packages: tailor-made all-inclusive itineraries\n\nWould you like to know more about any of them?',
+    fr: 'Chez EMVA, nous proposons trois types de services:\n\n🚗 Transport Premium: véhicules de luxe, transferts privés, guides bilingues\n🏨 Hébergement Exclusif: haciendas historiques, hôtels boutique 5★, eco-lodges\n🗺 Forfaits Personnalisés: itinéraires sur mesure tout inclus\n\nVoulez-vous en savoir plus sur l\'un d\'eux?'
+  },
+  contact: {
+    es: 'Puedes contactarnos por:\n📞 Teléfono: +57 300 123 4567\n📧 Email: info@emvatravel.com\n💬 WhatsApp: disponible 24/7\n\nO también puedes hacer clic en el botón "Cotizar" para enviarnos tu solicitud de viaje.',
+    en: 'You can contact us by:\n📞 Phone: +57 300 123 4567\n📧 Email: info@emvatravel.com\n💬 WhatsApp: available 24/7\n\nOr you can click the "Get Quote" button to send us your travel request.',
+    fr: 'Vous pouvez nous contacter par:\n📞 Téléphone: +57 300 123 4567\n📧 Email: info@emvatravel.com\n💬 WhatsApp: disponible 24h/24\n\nOu vous pouvez cliquer sur le bouton "Devis" pour nous envoyer votre demande de voyage.'
+  }
+};
+const suggestionSets = {
+  es: ['Destinos', 'Precios', 'Servicios', 'Contacto'],
+  en: ['Destinations', 'Prices', 'Services', 'Contact'],
+  fr: ['Destinations', 'Prix', 'Services', 'Contact']
+};
+function updateChatSuggestions() {
+  const lang = currentLang;
+  const cont = document.getElementById('chat-suggestions');
+  cont.innerHTML = '';
+  suggestionSets[lang].forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'chat-sugg';
+    btn.textContent = s;
+    btn.onclick = () => handleChatInput(s);
+    cont.appendChild(btn);
+  });
+}
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chat-window').classList.toggle('open', chatOpen);
+  if(chatOpen && document.getElementById('chat-messages').children.length === 0) {
+    addBotMessage(botKnowledge.greet[currentLang]);
+    updateChatSuggestions();
+  }
+}
+function addBotMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.style.whiteSpace = 'pre-line';
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function addUserMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function handleChatInput(text) {
+  addUserMessage(text);
+  const t = text.toLowerCase();
+  const lang = currentLang;
+  let response = '';
+  if(t.includes('destino') || t.includes('destination') || t.includes('lugar') || t.includes('place') || t.includes('where')) {
+    response = botKnowledge.destinations[lang];
+  } else if(t.includes('precio') || t.includes('price') || t.includes('prix') || t.includes('costo') || t.includes('cost') || t.includes('valor') || t.includes('tarifa')) {
+    response = botKnowledge.prices[lang];
+  } else if(t.includes('servicio') || t.includes('service') || t.includes('transporte') || t.includes('hotel') || t.includes('hospedaje') || t.includes('paquete')) {
+    response = botKnowledge.services[lang];
+  } else if(t.includes('contact') || t.includes('teléfono') || t.includes('phone') || t.includes('email') || t.includes('whatsapp')) {
+    response = botKnowledge.contact[lang];
+  } else if(t.includes('cartagena')) {
+    response = (lang==='es') ? 'Cartagena de Indias es uno de nuestros destinos estrella. Ofrecemos tours desde $1,800,000 COP (aprox. $450 USD) por persona. Incluye hospedaje boutique en la ciudad amurallada, tour histórico y excursión a las Islas del Rosario. ¿Te gustaría cotizarlo?' : (lang==='en') ? 'Cartagena de Indias is one of our star destinations. We offer tours from $1,800,000 COP (approx. $450 USD) per person. Includes boutique accommodation in the walled city, historical tour and excursion to the Rosario Islands. Would you like a quote?' : 'Carthagène des Indes est l\'une de nos destinations phares. Nous proposons des circuits à partir de 1 800 000 COP (environ 450 USD) par personne. Comprend hébergement boutique dans la ville fortifiée, visite historique et excursion aux îles du Rosaire. Voulez-vous un devis?';
+  } else if(t.includes('cafe') || t.includes('salento') || t.includes('cocora') || t.includes('coffee') || t.includes('café')) {
+    response = (lang==='es') ? 'El Eje Cafetero es mágico. Nuestro tour de 5 días incluye visita a haciendas cafeteras, el Valle del Cocora y el colorido Salento. Precio desde $900,000 COP / $225 USD por persona. ¿Quieres saber más detalles?' : (lang==='en') ? 'The Coffee Region is magical. Our 5-day tour includes visits to coffee haciendas, the Cocora Valley and colorful Salento. Price from $900,000 COP / $225 USD per person. Want to know more details?' : 'La Région caféière est magique. Notre circuit de 5 jours comprend des visites de haciendas caféières, la Vallée du Cocora et le coloré Salento. Prix à partir de 900 000 COP / 225 USD par personne. Voulez-vous plus de détails?';
+  } else if(t.includes('cotiz') || t.includes('quote') || t.includes('reserv') || t.includes('book') || t.includes('devis')) {
+    openQuote();
+    response = (lang==='es') ? 'He abierto el formulario de cotización. ¡Complétalo y te contactaremos en menos de 24 horas!' : (lang==='en') ? 'I have opened the quote form. Fill it in and we will contact you within 24 hours!' : 'J\'ai ouvert le formulaire de devis. Remplissez-le et nous vous contacterons dans les 24 heures!';
+  } else if(t.includes('hola') || t.includes('hello') || t.includes('bonjour') || t.includes('hi') || t.includes('buenas')) {
+    response = botKnowledge.greet[lang];
+  } else {
+    const fallback = {
+      es: 'Gracias por tu pregunta. Te puedo ayudar con información sobre nuestros destinos, precios, servicios o datos de contacto. También puedo abrirte el formulario de cotización. ¿Qué necesitas?',
+      en: 'Thank you for your question. I can help you with information about our destinations, prices, services or contact details. I can also open the quote form for you. What do you need?',
+      fr: 'Merci pour votre question. Je peux vous aider avec des informations sur nos destinations, tarifs, services ou coordonnées. Je peux également ouvrir le formulaire de devis. Que souhaitez-vous?'
+    };
+    response = fallback[lang];
+  }
+  setTimeout(() => addBotMessage(response), 600);
+}
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  handleChatInput(text);
+}
+</script>
+</body>
+</html>
